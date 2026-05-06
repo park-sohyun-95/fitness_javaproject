@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace : 인터페이스의 풀네임 id : 인터페이스의 메소드명 parameterType : 파라미터로 전달받는 VO 
+	클래스의 풀네임 resultType : 제네릭으로 표기된 VO 클래스의 풀네임 컬럼명과 멤버변수명이 같아야 조회된 데이터가 변수에 
+	들어간다. 14행 #은 get의 의미 -->
+<mapper namespace="net.scit.dao.BodyProfileMapper">
+
+	<!-- 바디 프로필 등록 ()-->
+	<insert id="register" parameterType="BodyProfile">
+	INSERT INTO bodyProfile
+		(profileNum, memberId, weight, height, bmi, smm, smmResult, stress, balance)
+	VALUES
+		(BodyProfile_ProfileNum_SEQ.nextval, #{memberId}, #{weight}, #{height}, #{bmi}, #{smm}, #{smmResult}, #{stress}, #{balance})
+			
+	</insert>
+	
+	<!-- 전체 바디 프로필 조회 ()-->
+	<select id="findAll" resultType="BodyProfile">
+	SELECT
+		profileNum
+		smm,
+		smmResult,
+		bmi,
+		bmiResult,
+		balance,
+		balanceResult,
+		stress,
+		stressResult
+	FROM
+		bodyProfile
+	WHERE	
+		memberId = #{memberId}
+	ORDER BY
+		profileNum			
+	</select>
+			
+	<!-- 회원 아이디로 조회 -->
+	<select id="findById" parameterType="int" resultType="BodyProfile">
+	SELECT	
+		profileNum, 
+		weight, 
+		height,
+		programId,
+		bmi,
+		smm,
+		stress,
+		balance,
+		smmResult 
+		
+	FROM
+		BodyProfile
+	WHERE
+		memberId = #{memberId}
+	order by profileNum desc
+	</select>
+	
+	<!-- 회원 아이디로 조회 (profileNum 순서대로 정렬) -->
+	<select id="findByNum" parameterType="int">
+	SELECT
+		profileNum
+		smm,
+		smmResult,
+		bmi,
+		bmiResult,
+		balance,
+		balanceResult,
+		stress,
+		stressResult
+	FROM
+		bodyProfile	
+	WHERE	
+		(memberId) = #{memberId}	
+	ORDER BY 
+		profileNum desc
+		
+	</select>	
+	
+	<!-- 등록된 바디프로필 수 확인 -->
+	<select id="getCount" parameterType="Exercise">
+	SELECT count(*) FROM bodyProfile
+	</select>
+	
+	<update id="updateProgramID" parameterType="BodyProfile">
+		update BodyProfile
+		set programId = #{programId}
+		where profileNum = #{profileNum}
+	</update>
+	
+	
+</mapper>
